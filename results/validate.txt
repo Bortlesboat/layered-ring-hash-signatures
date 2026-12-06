@@ -1,0 +1,16 @@
+128s security bits @2^64: 133.75
+PORS+FP 128s coarse bits: 134.8
+BIP {'size': 5776, 'kg': 292351, 'sg': 1707229, 'sv': 1578, 'sv_worst': 2792, 'cpb': 0.2731994459833795, 'cpb_worst': 0.48337950138504154} bits 130.238
+128s size 7856
+octopus tau(mmax=135): [0.00036553805359980276] secs 0.03
+hypertree zc=0 matches repo
+F+C repo 5332 1614908 1428  mine 5332 1614908 1428
+w 16 zc 0 S 240 attempts 66
+w 16 zc 1 S 233 attempts 1035
+w 16 zc 2 S 225 attempts 16285
+w 16 zc 3 S 218 attempts 256266
+w 256 zc 0 S 2040 attempts 749
+w 256 zc 1 S 1913 attempts 185528
+w 256 zc 2 S 1785 attempts 45917984
+w 256 zc 3 S 1658 attempts 11336967929
+big octopus secs 0.04

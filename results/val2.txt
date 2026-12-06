@@ -1,0 +1,10 @@
+## m=131 D=11 c=2 g=4 E=3: first-use 30.03
+  q=16  sampled 19.560 (halves 19.553/19.567, top1% 0.08)   layerwise nmax2 19.650  nmax3 19.459   (25s)
+  q=32  sampled 15.099 (halves 15.098/15.100, top1% 0.04)   layerwise nmax2 15.159  nmax3 14.866   (25s)
+## m=509 D=11 c=4 g=6 E=6: first-use 37.46
+  q= 2  sampled 35.458 (halves 35.443/35.472, top1% 0.35)   layerwise nmax2 35.380  nmax3 35.380   (10s)
+  q= 8  sampled 30.482 (halves 30.493/30.470, top1% 0.34)   layerwise nmax2 30.435  nmax3 30.396   (23s)
+  q=24  sampled 25.482 (halves 25.492/25.472, top1% 0.13)   layerwise nmax2 25.597  nmax3 25.483   (27s)
+## m=509 D=17 c=2 g=6 E=4: first-use 45.47
+  q= 4  sampled 41.910 (halves 41.926/41.894, top1% 0.26)   layerwise nmax2 41.822  nmax3 41.812   (17s)
+  q=16  sampled 36.136 (halves 36.138/36.133, top1% 0.23)   layerwise nmax2 36.161  nmax3 36.062   (25s)

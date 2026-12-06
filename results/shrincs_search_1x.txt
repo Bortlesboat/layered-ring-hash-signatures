@@ -1,0 +1,91 @@
+h=24 done
+h=25 done
+h=26 done
+h=27 done
+h=28 done
+h=30 done
+h=32 done
+h=33 done
+h=34 done
+h=35 done
+h=36 done
+h=38 done
+h=39 done
+h=40 done
+h=42 done
+h=44 done
+h=45 done
+h=46 done
+h=48 done
+h=49 done
+h=50 done
+h=51 done
+h=52 done
+h=54 done
+h=55 done
+h=56 done
+h=57 done
+h=60 done
+h=63 done
+h=64 done
+h=65 done
+h=66 done
+h=68 done
+h=69 done
+h=70 done
+h=72 done
+BIP draft stateless: size 5777 B, sign 1,707,229 C, verify 1,578 C, security 130.24 bits
+signing budget (1.0x): 1,707,229 C
+
+=== any verify ===
+1 WOTS-TW + FORS (SLH-DSA components, re-tuned)
+   size 5393 B  sign 1,676,507 C (0.98x)  verify 4,948 C
+   hypertree ('WOTS-TW', 42, 6, 64)
+   bottom key ('FORS', 10, 14, 0, 131.515)
+2 WOTS+C + FORS
+   size 5225 B  sign 1,578,834 C (0.92x)  verify 4,441 C
+   hypertree ('WOTS+C', 42, 6, 64, 0)
+   bottom key ('FORS', 10, 14, 0, 131.515)
+3 WOTS+C + FORS, zero bits
+   size 4977 B  sign 1,529,174 C (0.90x)  verify 16,555 C
+   hypertree ('WOTS+C', 40, 8, 256, 0)
+   bottom key ('FORS', 10, 13, 15, 128.181)
+4 WOTS+C zero chains + FORS, zero bits
+   size 4889 B  sign 1,564,779 C (0.92x)  verify 4,240 C
+   hypertree ('WOTS+C', 42, 6, 64, 1)
+   bottom key ('FORS', 9, 14, 9, 128.339)
+5 WOTS+C zero chains + PORS+FP
+   size 4569 B  sign 1,594,485 C (0.93x)  verify 4,217 C
+   hypertree ('WOTS+C', 42, 6, 64, 1)
+   bottom key ('PORS+FP', 10, 13, 5, 105, 128.427, 15.0, 1815.3)
+6 WOTS+C zero chains + BGS-CC
+   size 3433 B  sign 1,660,867 C (0.97x)  verify 3,801 C
+   hypertree ('WOTS+C', 35, 5, 64, 1)
+   bottom key ('BGS-CC', 1, 5, 11, 2, 4, [2, 4, 4, 4, 4, 5], 10, 133184, 128.003)
+
+=== verify <= BIP ===
+1 WOTS-TW + FORS (SLH-DSA components, re-tuned)
+   size 5777 B  sign 1,707,229 C (1.00x)  verify 1,578 C
+   hypertree ('WOTS-TW', 45, 5, 16)
+   bottom key ('FORS', 10, 13, 0, 130.238)
+2 WOTS+C + FORS
+   size 5557 B  sign 1,582,146 C (0.93x)  verify 1,442 C
+   hypertree ('WOTS+C', 45, 5, 16, 0)
+   bottom key ('FORS', 10, 13, 0, 130.238)
+3 WOTS+C + FORS, zero bits
+   size 5333 B  sign 1,564,732 C (0.92x)  verify 1,428 C
+   hypertree ('WOTS+C', 45, 5, 16, 0)
+   bottom key ('FORS', 9, 13, 10, 128.396)
+4 WOTS+C zero chains + FORS, zero bits
+   size 5173 B  sign 1,561,363 C (0.91x)  verify 1,348 C
+   hypertree ('WOTS+C', 45, 5, 16, 2)
+   bottom key ('FORS', 9, 13, 10, 128.396)
+5 WOTS+C zero chains + PORS+FP
+   size 4837 B  sign 1,701,172 C (1.00x)  verify 1,324 C
+   hypertree ('WOTS+C', 45, 5, 16, 2)
+   bottom key ('PORS+FP', 10, 12, 5, 95, 128.346, 15.1, 1655.9)
+6 WOTS+C zero chains + BGS-CC
+   size 3605 B  sign 1,659,161 C (0.97x)  verify 1,342 C
+   hypertree ('WOTS+C', 36, 4, 16, 2)
+   bottom key ('BGS-CC', 1, 6, 9, 0, 4, [2, 4, 4, 4, 4, 4, 5], 11, 136192, 128.012)
+

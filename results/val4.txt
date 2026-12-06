@@ -1,0 +1,14 @@
+## shared chains, tripling offsets, m=509 D=11 c=4 g=6 E=6
+  q= 2  sampled 35.452 (halves 35.431/35.474)   layerwise 35.348   (9s)
+  q= 8  sampled 30.360 (halves 30.346/30.375)   layerwise 30.262   (23s)
+  q=24  sampled 25.223 (halves 25.215/25.232)   layerwise 25.090   (26s)
+## shared chains, x5 offsets, m=509 D=11 c=4 g=6 E=6
+  q= 2  sampled 35.430 (halves 35.395/35.466)   layerwise 35.348   (9s)
+  q= 8  sampled 30.369 (halves 30.367/30.371)   layerwise 30.262   (22s)
+  q=24  sampled 25.227 (halves 25.235/25.219)   layerwise 25.090   (26s)
+## shared chains, tripling offsets, m=509 D=17 c=2 g=6 E=4
+  q= 4  sampled 41.835 (halves 41.832/41.838)   layerwise 41.735   (16s)
+  q=16  sampled 35.859 (halves 35.839/35.880)   layerwise 35.736   (24s)
+## shared chains, x5 offsets, m=509 D=17 c=2 g=6 E=4
+  q= 4  sampled 41.811 (halves 41.805/41.817)   layerwise 41.735   (15s)
+  q=16  sampled 35.867 (halves 35.853/35.882)   layerwise 35.736   (23s)

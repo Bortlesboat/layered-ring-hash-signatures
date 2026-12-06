@@ -1,0 +1,84 @@
+h 24 50 794
+h 25 50 820
+h 26 51 817
+h 27 50 849
+h 28 52 843
+h 29 51 857
+h 30 51 847
+h 31 53 870
+h 32 55 899
+h 33 57 918
+h 34 57 941
+h 35 56 936
+h 36 58 969
+h 37 58 994
+h 38 57 1013
+h 39 59 1014
+h 40 62 1014
+h 41 61 1042
+h 42 62 1036
+h 43 63 1046
+h 44 66 1064
+h 45 65 1089
+h 46 65 1106
+h 47 67 1123
+h 48 67 1108
+h 49 67 1159
+h 50 67 1180
+h 51 67 1163
+h 52 68 1185
+h 53 69 1194
+h 54 67 1186
+h 55 67 1144
+h 56 68 1175
+h 57 68 1208
+h 58 66 1205
+h 59 68 1211
+h 60 70 1225
+h 61 68 1244
+h 62 69 1227
+h 63 68 1240
+h 64 68 1239
+h 65 69 1259
+h 66 68 1276
+h 67 68 1262
+h 68 66 1246
+h 69 66 1234
+h 70 66 1244
+h 71 67 1268
+h 72 68 1298
+BIP: 5777 B, sign 1,707,229, verify 1,578; budget 8.0x
+=== verify <= BIP ===
+A standard parts (WOTS-TW + FORS)
+   size 4929 B  sign 7.78x  verify 1.00x (1,572 C)
+   hypertree ('WOTS-TW', 36, 3, 32)
+   bottom key ('FORS', 11, 16, 0, 128.301)
+B WOTS+C + FORS with zero bits
+   size 4097 B  sign 7.93x  verify 0.98x (1,552 C)
+   hypertree ('WOTS+C', 44, 4, 32, 2, 405)
+   bottom key ('FORS', 6, 18, 18, 128.275)
+C WOTS+C + PORS+FP
+   size 3841 B  sign 7.86x  verify 1.00x (1,578 C)
+   hypertree ('WOTS+C', 47, 4, 32, 2, 394)
+   bottom key ('PORS+FP', 10, 12, 0, 85, 128.408, 17.84, 1500.2)
+D WOTS+C + BGS-CC
+   size 2673 B  sign 8.00x  verify 0.94x (1,487 C)
+   hypertree ('WOTS+C', 36, 3, 32, 2, 371)
+   bottom key ('BGS-CC', 1, 6, 7, 3, 5, [3, 4, 4, 5, 4, 4, 4], 11, 10752, 128.025)
+=== any verify ===
+A standard parts (WOTS-TW + FORS)
+   size 4337 B  sign 7.15x  verify 7.79x (12,287 C)
+   hypertree ('WOTS-TW', 44, 5, 256)
+   bottom key ('FORS', 8, 16, 0, 128.284)
+B WOTS+C + FORS with zero bits
+   size 3829 B  sign 6.50x  verify 6.18x (9,759 C)
+   hypertree ('WOTS+C', 43, 5, 256, 1, 1913)
+   bottom key ('FORS', 7, 16, 17, 128.163)
+C WOTS+C + PORS+FP
+   size 3557 B  sign 7.57x  verify 6.17x (9,739 C)
+   hypertree ('WOTS+C', 45, 5, 256, 1, 1913)
+   bottom key ('PORS+FP', 8, 15, 3, 92, 128.354, 17.57, 1579.0)
+D WOTS+C + BGS-CC
+   size 2469 B  sign 7.96x  verify 5.08x (8,016 C)
+   hypertree ('WOTS+C', 37, 4, 256, 1, 1913)
+   bottom key ('BGS-CC', 1, 7, 6, 1, 6, [3, 4, 4, 4, 5, 4, 4, 4], 13, 19456, 128.042)

@@ -1,0 +1,1 @@
+fast counter matches brute force on 1120 random histories

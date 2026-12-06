@@ -1,0 +1,21 @@
+## validation instance: m=509 D=11 c=4 g=6 E=6  N=426 (8.73 bits)
+   block costs in bits (14.7s to tabulate):  alone, exact match 14.7   pair stays 15.8   pair, one leaves 9.3   join, per unit of q/2m 11.9
+   q=   2  quick   35.37 (0.03 ms)   count, 3 tracked   35.35   whole-route bundles only   36.46
+   q=   8  quick   30.61 (0.02 ms)   count, 3 tracked   30.26   whole-route bundles only   34.46
+   q=  24  quick   26.25 (0.02 ms)   count, 3 tracked   25.09   whole-route bundles only   32.86
+## 1x set: m=1019 D=44 c=6 g=5 E=12  N=1190 (10.22 bits)
+   block costs in bits (11.1s to tabulate):  alone, exact match 15.2   pair stays 13.5   pair, one leaves 8.2   join, per unit of q/2m 10.8
+   q=   1  quick  145.94 (0.04 ms)   count, 3 tracked  145.93   whole-route bundles only  145.94
+   q=   2  quick  129.39 (0.03 ms)   count, 3 tracked  129.50   whole-route bundles only  139.61
+   q=   4  quick  123.88 (0.03 ms)   count, 3 tracked  123.58   whole-route bundles only  137.05
+   q=   8  quick  117.73 (0.03 ms)   count, 3 tracked  116.70   whole-route bundles only  134.83
+   q=  16  quick  110.65 (0.03 ms)   count, 3 tracked  108.36   whole-route bundles only  132.74
+   q=  32  quick  102.63 (0.03 ms)   count, 3 tracked   98.13   whole-route bundles only  130.69
+## 8x set: m=16381 D=44 c=4 g=5 E=8  N=320 (8.32 bits)
+   block costs in bits (7.1s to tabulate):  alone, exact match 13.3   pair stays 13.1   pair, one leaves 7.7   join, per unit of q/2m 10.0
+   q=   1  quick  132.90 (0.05 ms)   count, 3 tracked  132.90   whole-route bundles only  132.90
+   q=   2  quick  130.87 (0.02 ms)   count, 3 tracked  130.87   whole-route bundles only  131.90
+   q=   8  quick  126.21 (0.02 ms)   count, 3 tracked  126.17   whole-route bundles only  129.89
+   q=  32  quick  119.96 (0.02 ms)   count, 3 tracked  119.76   whole-route bundles only  127.88
+   q= 128  quick  110.66 (0.02 ms)   count, 3 tracked  109.74   whole-route bundles only  125.84
+   q= 256  quick  104.47 (0.02 ms)   count, 3 tracked  102.60   whole-route bundles only  124.79

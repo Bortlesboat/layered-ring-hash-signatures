@@ -1,0 +1,6 @@
+per-edge regression [35.38, 30.396, 25.483] expect [35.38, 30.396, 25.483]
+shared regression   [35.348, 30.262, 25.09] expect [35.348, 30.262, 25.09]
+## shared chains, halving offsets [1, 255, 382, 191, 350]
+  q= 2 sampled 35.427 (halves 35.415/35.439)  layerwise 35.348
+  q= 8 sampled 30.361 (halves 30.374/30.348)  layerwise 30.262
+  q=24 sampled 25.159 (halves 25.169/25.150)  layerwise 25.090

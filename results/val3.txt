@@ -1,0 +1,13 @@
+per-edge m 509 D 11 {2: (35.38, 'sampled', 35.481), 8: (30.396, 'sampled', 30.488), 24: (25.483, 'sampled', 25.461)}
+per-edge m 131 D 11 {8: (23.054, 'sampled', 23.185), 16: (19.459, 'sampled', 19.562), 32: (14.866, 'sampled', 15.091)}
+per-edge m 509 D 17 {4: (41.812, 'sampled', 41.903), 16: (36.062, 'sampled', 36.135)}
+## shared chains m=509 D=11 c=4 g=6 E=6
+  q= 2  sampled 35.427 (halves 35.415/35.439)   layerwise nmax2 35.348  nmax3 35.348   (9s)
+  q= 8  sampled 30.361 (halves 30.374/30.348)   layerwise nmax2 30.299  nmax3 30.262   (23s)
+  q=24  sampled 25.159 (halves 25.169/25.150)   layerwise nmax2 25.191  nmax3 25.090   (27s)
+## shared chains m=509 D=17 c=2 g=6 E=4
+  q= 4  sampled 41.834 (halves 41.862/41.806)   layerwise nmax2 41.745  nmax3 41.735   (16s)
+  q=16  sampled 35.875 (halves 35.878/35.872)   layerwise nmax2 35.828  nmax3 35.736   (24s)
+## shared chains m=131 D=11 c=2 g=4 E=3
+  q= 8  sampled 22.905 (halves 22.891/22.918)   layerwise nmax2 22.679  nmax3 22.600   (19s)
+  q=32  sampled 13.545 (halves 13.545/13.545)   layerwise nmax2 10.776  nmax3 10.674   (23s)

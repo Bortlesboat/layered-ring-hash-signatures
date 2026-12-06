@@ -1,0 +1,6 @@
+q=12 pi=0.6 alpha=None: bits 108.91 halves 108.48/109.53 top0.1% 0.97 (84s)
+q=12 pi=0.8 alpha=0.2: bits 111.05 halves 111.59/110.66 top0.1% 0.99 (82s)
+q=12 pi=0.45 alpha=0.3: bits 106.40 halves 105.50/109.28 top0.1% 0.99 (74s)
+q=24 pi=0.6 alpha=None: bits 105.61 halves 106.47/105.08 top0.1% 0.99 (72s)
+q=24 pi=0.8 alpha=0.2: bits 112.55 halves 114.50/111.76 top0.1% 1.00 (78s)
+q=24 pi=0.45 alpha=0.3: bits 100.53 halves 99.69/102.79 top0.1% 0.99 (74s)

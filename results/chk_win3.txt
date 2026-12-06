@@ -1,0 +1,5 @@
+nmax=2: bits before retry 112.38 {1: 129.9, 2: 119.0, 4: 114.7, 8: 109.9, 12: 106.6, 16: 104.0, 24: 99.9, 32: 96.7} (1s)
+nmax=3: bits before retry 112.16 {1: 129.9, 2: 119.0, 4: 114.6, 8: 109.6, 12: 106.3, 16: 103.6, 24: 99.5, 32: 96.2} (25s)
+retry bits (nmax=3, 1.0 margin): 16.84  tries 117206
+ring build 572177  hypertree sign 2710813  total sign 3400203 1.992  verify 1573 0.997
+size by hand 3061  tree part 2240  bottom key 820

@@ -1,0 +1,3 @@
+## width 2029, 11 layers, one chain per node
+  q= 8  halving 34.738 (halves 34.740/34.736, top1% 0.32, 46s)   doubling 34.408 (halves 34.406/34.411, top1% 0.39, 45s)   layerwise 34.738
+  q=32  halving 29.969 (halves 29.971/29.966, top1% 0.18, 69s)   doubling 29.417 (halves 29.414/29.420, top1% 0.20, 66s)   layerwise 30.006

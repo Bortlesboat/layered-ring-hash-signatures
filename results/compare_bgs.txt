@@ -1,0 +1,5 @@
+## BGS-CC (58 values): build+search 576504  first-use 150.01
+  q=1:150.0  q=2:129.0  q=3:123.2  q=4:119.2  q=6:113.5  q=8:109.4  q=10:106.1  q=12:103.5  q=14:101.2  q=16:99.2  q=20:95.7  q=24:92.9  q=28:90.4
+  combined before retries, h=40: 122.48
+  combined before retries, h=38: 111.15
+  combined before retries, h=36: 95.60

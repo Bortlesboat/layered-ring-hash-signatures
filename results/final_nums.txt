@@ -1,0 +1,20 @@
+RING m=1019 D=44 c=6 g=5 E=12 h=37 ht=(37, 4, 16, 2, 225): N/block 1190 first-use 145.9
+   curve {1: 145.9, 2: 129.5, 4: 123.8, 8: 117.1, 16: 108.9, 32: 98.9, 64: 86.1, 128: 67.9}
+   bits before retry 113.60  retry bits 15.40 (43,141 tries)  ring build 323,022  tree sign 1,316,732  total sign 1,682,902 = 0.986x
+   verify 1406 = 0.891x   size 3429  tree part 2544  bottom key 884  values 55
+same set with three signatures tracked:
+RING m=1019 D=44 c=6 g=5 E=12 h=37 ht=(37, 4, 16, 2, 225): N/block 1190 first-use 145.9
+   curve {1: 145.9, 2: 129.5, 4: 123.6, 8: 116.7, 16: 108.4, 32: 98.1, 64: 85.2, 128: 67.1}
+   bits before retry 113.06  retry bits 15.94 (62,676 tries)  ring build 323,022  tree sign 1,316,732  total sign 1,702,437 = 0.997x
+   verify 1406 = 0.891x   size 3429  tree part 2544  bottom key 884  values 55
+RING m=16381 D=44 c=4 g=5 E=8 h=33 ht=(33, 3, 64, 0, 985): N/block 320 first-use 132.9
+   curve {1: 132.9, 2: 130.9, 4: 128.7, 8: 126.2, 16: 123.3, 32: 119.8, 64: 115.3, 128: 109.7}
+   bits before retry 109.57  retry bits 19.43 (707,843 tries)  ring build 3,718,486  tree sign 9,008,719  total sign 13,435,055 = 7.870x
+   verify 1570 = 0.995x   size 2561  tree part 1612  bottom key 948  values 59
+BGS 1x: fts {'size': 1060, 'sg': 340435, 'sv': 358} cover bits 128.013 retry bits 14.93
+   per-bucket curve (signatures in the same bucket) {1: 157.0, 2: 137.3, 4: 125.0, 8: 112.7, 16: 99.5, 32: 85.3}
+   per-key curve (signatures under the same bottom key) {1: 158.0, 2: 139.3, 4: 128.8, 8: 118.9, 16: 108.3, 32: 96.5, 64: 83.3}
+   total size 3605 sign 1657174 0.971 verify 1335 0.846 tree part 2544
+hypertree 1x: heights [10, 9, 9, 9] values/layer 30 attempts/layer 16285
+hypertree 8x: heights [11, 11, 11] values/layer 22 attempts/layer 105127 centre 686
+BIP {'size': 5776, 'kg': 292351, 'sg': 1707229, 'sv': 1578, 'sv_worst': 2792, 'cpb': 0.2731994459833795, 'cpb_worst': 0.48337950138504154}
