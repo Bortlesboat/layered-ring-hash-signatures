@@ -21,7 +21,7 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 \title{A Layered-Ring Few-Time Signature for\\ Stateless Hash-Based Signatures}
-\author{Bram Cohen\\{\normalsize Chia Network}}
+\author{Bram Cohen\\{\normalsize Chia Network}\\{\normalsize\texttt{bram@chia.net}}}
 \date{December 6, 2026}
 
 \begin{document}
@@ -92,6 +92,10 @@ BGS-CC sets are taken from a published search that its authors describe as not c
 ring's security figures rest on an approximate count that we validate only on small instances
 (Section~\ref{sec:coverage}), and neither scheme has a reduction from the forward-computation
 model to concrete hash-function properties.
+
+\paragraph{Code.} The analysis code, the parameter searches and the saved outputs behind every
+number in this note are at
+\url{https://github.com/bramcohen/layered-ring-hash-signatures}.
 
 \section{Background}
 
