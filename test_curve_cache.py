@@ -12,6 +12,11 @@ from unittest.mock import patch
 
 import numpy as np
 
+# Load SciPy before any test patches sys.modules. patch.dict restores the module table on
+# exit, which would otherwise unload SciPy's extension modules after the first test, and
+# newer NumPy refuses to load an extension module twice in one process.
+import ring_exact  # noqa: F401
+
 
 class SerialPool:
     def __init__(self, *args): pass
