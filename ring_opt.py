@@ -94,7 +94,7 @@ def main():
                 col = tab[:, ng]
                 if not (col > 0).all():
                     continue
-                lc = np.interp(qs, QGRID, np.log2(col))            # log2 C(q), q = 1..200
+                lc = np.interp(qs, QGRID, np.log2(col))            # log2 C(q), q = 1..QMAX
                 D = ng * g - 1
                 size = 4 + 16 * (k_top + D + 1)
                 build = m * (c + 2) + D * m * ((c if SHARED else 2 * c) + 1) + (m - 1)

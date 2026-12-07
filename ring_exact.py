@@ -15,8 +15,9 @@ secret must have been revealed deep enough by a signature that ends on the route
 signature must start at the target's start node or its top-tree neighbour.
 
 Approximations (large ring): positions of signatures off the route are treated as uniform
-and independent per layer; values computable only by combining two signatures that both
-miss the route's nodes are ignored; at most NMAX signatures are tracked on the route at once.
+and independent per layer; a value computable only by combining two signatures that both
+miss the route's nodes is treated as an independent event with a stationary probability
+(pc = tau * tau in _weights); at most NMAX signatures are tracked on the route at once.
 Depth patterns are exact: every signature and the target use a uniform fixed-sum codeword
 per group of g positions.
 """

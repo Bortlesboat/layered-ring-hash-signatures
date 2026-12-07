@@ -13,7 +13,7 @@ def count_under(bound, c, E):
     return arr[E]
 print(' g  c  E | bits/val  N bits | 2 sigs keep (bits)  net/step | 3 sigs | one sibling freed x')
 for g,c,E in [(6,4,12),(6,4,9),(6,4,6),(6,4,4),(6,3,6),(6,2,6),(6,2,4),(6,2,3),(6,1,3),(6,1,2),(8,2,6),(8,2,4),(8,1,4),(8,1,3),(8,3,6),(12,1,4),(12,2,6),(12,1,6),(4,2,3),(4,4,4),(8,4,6),(12,4,6),(16,1,5),(16,2,6),(24,1,6),(48,1,10),(48,1,14)]:
-    R = Ring(1019, 48*((g+47)//48 if False else 1)-1 if 48%g==0 else g-1, c, g, E)
+    R = Ring(1019, 47 if 48 % g == 0 else g - 1, c, g, E)
     N = R.N
     m2=m3=f1=0; T=3000
     for _ in range(T):
