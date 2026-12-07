@@ -9,7 +9,7 @@ The default grid is the paper's: widths the largest suitable primes below 2^9..2
 lengths 2..6, block sizes 3..6, block sums up to 12, hypertree heights 28..50.
 Env vars: HMIN, HMAX, NGV, CS, GS, EMAX (largest block sum), NMAX (signatures tracked), KLO,
 KHI (ring widths below 2^KLO..2^(KHI-1)), WIDTHS (explicit list instead), PROCS,
-REUSE=1 to reuse the curve cache (it does not depend on the budget).
+REUSE=1 to reuse a compatible curve cache (it does not depend on the budget).
 Usage: python3 ring_opt.py [/path/to/SPHINCS-Parameters] [budget_factor]
 Progress and the per-height winners go to stderr, the overall winners to stdout."""
 import sys, time, json
@@ -66,6 +66,15 @@ def curves(args):
         out[m] = tab
     return (c, g, E, X.N), out
 
+# Increment when curve semantics or the stored representation change.
+CURVE_CACHE_VERSION = 1
+
+
+def curve_cache_identity(grid):
+    return dict(version=CURVE_CACHE_VERSION, shared=SHARED, widths=MS,
+                grid=grid, nmax=NMAX, ngmax_values=NGMAX_VALUES, qgrid=QGRID)
+
+
 def main():
     import os
     factor = S.BUDGET_FACTOR
@@ -78,12 +87,20 @@ def main():
     t = time.time()
     import pickle
     cache = 'curves_cache_shared.pkl' if SHARED else 'curves_cache.pkl'
+    identity = curve_cache_identity(grid)
+    res = None
     if os.path.exists(cache) and os.environ.get('REUSE'):
-        res = pickle.load(open(cache, 'rb'))
-    else:
+        with open(cache, 'rb') as f:
+            saved = pickle.load(f)
+        if isinstance(saved, dict) and saved.get('identity') == identity:
+            res = saved['curves']
+        else:
+            print('Curve cache settings differ or lack metadata; rebuilding.', file=sys.stderr)
+    if res is None:
         with Pool(int(os.environ.get('PROCS', os.cpu_count() or 2))) as pool:
             res = pool.map(curves, grid)
-        pickle.dump(res, open(cache, 'wb'))
+        with open(cache, 'wb') as f:
+            pickle.dump(dict(identity=identity, curves=res), f)
     print(f'{len(grid)} depth codes x {len(MS)} widths {MS} evaluated in {time.time()-t:.0f}s', file=sys.stderr, flush=True)
     qs = np.arange(1, QMAX + 1)
     by_h = {h: [] for h in HS}

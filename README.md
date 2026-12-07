@@ -57,7 +57,13 @@ Core:
 - `ring_mc.py`: plain sampling over signature histories.
 - `ring_opt.py`: joint search over the ring and the hypertree. The default grid is the paper's.
   Environment variables: `SHARED`, `MARGIN`, `HMIN`, `HMAX`, `CS`, `GS`, `EMAX`, `NMAX`,
-  `KLO`, `KHI`, `WIDTHS`, `NGV`, `PROCS`, `REUSE`. It writes a curve cache (`curves_cache_shared.pkl`) that `REUSE=1` reuses.
+  `KLO`, `KHI`, `WIDTHS`, `NGV`, `PROCS`, `REUSE`. It writes a curve cache
+  (`curves_cache_shared.pkl`) that `REUSE=1` reuses only when the actual widths,
+  depth-code grid, sharing mode, truncation order (`NMAX`), chain-value limit
+  (`NGV`), q-grid and cache version match. Legacy or incompatible caches are
+  rebuilt. Budget, height, margin and worker-count changes do not invalidate
+  the curves. Cache files are local trusted pickle data; do not load caches
+  from untrusted sources.
 - `shrincs_search.py`, `shrincs_search2.py`: searches over FORS, PORS+FP and BGS-CC bottom keys
   and over the hypertree. `ring_opt.py` uses their hypertree options.
 - `compare.py`: exact BGS-CC coverage curve per bucket.
@@ -89,6 +95,11 @@ Development checks, kept for the record:
 - The layer-by-layer count does not depend on the offset schedule. It was validated against
   sampling with halving offsets.
 - The count is approximate and is not a proof; see Sections 5 and 7 of the paper.
+
+
+Cache compatibility regression tests: `python3 -m unittest -v test_curve_cache`.
+These use real bounded RingExact calculations with serial workers and stub only
+the external hypertree scoring dependency. They are not a full paper search.
 
 ## Licence
 
