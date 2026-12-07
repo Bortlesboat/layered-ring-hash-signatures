@@ -59,8 +59,8 @@ def curves(args):
     out = {}
     for m in MS:
         tab = np.zeros((len(QGRID), max(ngs) + 1))
-        for qi, q in enumerate(QGRID):
-            cov = X.coverage(q, ngs, m)
+        values = X.coverage_batch([(q, m) for q in QGRID], ngs)
+        for qi, cov in enumerate(values):
             for ng, v in cov.items():
                 tab[qi, ng] = v
         out[m] = tab

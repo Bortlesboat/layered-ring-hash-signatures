@@ -93,3 +93,32 @@ Development checks, kept for the record:
 ## Licence
 
 MIT; see [LICENSE](LICENSE).
+
+## Batched coverage calculations
+
+The optimizer evaluates many signature counts against the same transition matrices.
+`RingExact.coverage_batch()` groups those independent calculations so SciPy traverses
+those matrices fewer times. `ring_opt.curves()` uses it one width at a time. This makes
+parameter research faster; it does not speed up signing or Bitcoin verification, change
+the probability model, or establish stronger security.
+
+The default maximum chunk is 32 cases. An array-size estimate reduces it for larger
+models, targeting 8 MiB of dense working arrays per chunk; a single-case chunk uses the
+existing scalar `coverage()` path. This is not a total memory limit: building the model
+and storing its sparse matrices can use substantially more memory. Floating-point
+summation order can differ, so comparisons use relative tolerance `2e-13` and zero
+absolute tolerance rather than promising bit-for-bit identical curves. Cache layout
+and the scalar API are unchanged.
+
+Run the bounded numerical and dispatch-count checks:
+
+    python3 -m unittest -v test_coverage_batch
+
+For alternating-order, fresh-process measurements of complete curve generation,
+including model construction and peak process RSS:
+
+    SPHINCS_PARAMETERS=/path/to/SPHINCS-Parameters python3 benchmark_curves.py
+
+The benchmark compares every generated table against the scalar path. It tests three
+models, four widths, all 43 signature counts, and all group counts through `NGV=84`;
+it is not a benchmark of the entire optimizer or the whole paper reproduction.
