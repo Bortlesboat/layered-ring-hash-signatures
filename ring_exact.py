@@ -221,6 +221,64 @@ class RingExact:
             v = v @ K
         return out
 
+    def coverage_batch(self, cases, groups, chunk=32):
+        """Coverage for ordered (q, width) cases, sharing sparse-matrix traversal.
+
+        Chunking bounds dense working arrays; the estimate targets 8 MiB per
+        chunk, not total process RSS (model construction can dominate memory).
+        The scalar path remains available for comparison and large states.
+        Floating-point summation order may differ from coverage().
+        """
+        if chunk < 1:
+            raise ValueError("chunk must be positive")
+        groups = set(groups)
+        cases = list(cases)
+        if not groups:
+            raise ValueError("groups must not be empty")
+        # Weights (including stacked copies), V/nxt and multiply temporaries.
+        bytes_per_case = 8 * self.S * (4 * (1 + self.npd) + 6 * (self.nmax + 1))
+        chunk = min(chunk, max(1, (8 * 1024 * 1024) // bytes_per_case))
+        if chunk == 1:
+            return [self.coverage(q, groups, m) for q, m in cases]
+        out = []
+        for off in range(0, len(cases), chunk):
+            current = cases[off:off + chunk]
+            B, N = len(current), self.nmax + 1
+            weights = [self._weights(q, m) for q, m in current]
+            w1 = np.stack([w[0] for w in weights])
+            w0 = np.stack([w[1] for w in weights])
+            del weights
+            # Flatten case and starting-state axes for each sparse multiply.
+            V = np.zeros((B, N, self.S))
+            for n in range(N):
+                V[:, n, self.start[n]] = 1.0
+            for u in range(self.g):
+                if u == self.g - 1:
+                    kb = V @ self.Bot
+                nxt = np.zeros_like(V)
+                for j in (0, 1):
+                    W = (V * w1[:, j, None, :]).reshape(B * N, self.S)
+                    nxt += (self.A1[u][j].T @ W.T).T.reshape(B, N, self.S)
+                    for pd in range(self.npd):
+                        W = (V * w0[:, j, pd, None, :]).reshape(B * N, self.S)
+                        nxt += (self.A0[u][j][pd].T @ W.T).T.reshape(B, N, self.S)
+                V = nxt
+            K = V[:, :, self.start]
+            v = np.zeros((B, N))
+            for i, (q, m) in enumerate(current):
+                for n in range(min(self.nmax, q) + 1):
+                    pn = comb(q, n) * (1 / m)**n * (1 - 1 / m)**(q - n)
+                    v[i, n] = pn * (1.0 if n else 1 - (1 - 1 / (m - 1))**q)
+            result = [{} for _ in current]
+            for ng in range(1, max(groups) + 1):
+                if ng in groups:
+                    values = np.einsum('bi,bi->b', v, kb)
+                    for i, value in enumerate(values):
+                        result[i][ng] = float(value)
+                v = np.einsum('bi,bij->bj', v, K)
+            out.extend(result)
+        return out
+
 
 if __name__ == '__main__':
     X = RingExact(1019, 4, 6, 6)
